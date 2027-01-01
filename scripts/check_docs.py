@@ -58,7 +58,7 @@ def repo_files(root: Path) -> tuple[set[str], set[str]]:
 
         def paths(*args):
             data = subprocess.check_output(  # noqa: S603 - fixed Git arguments
-                [git, "ls-files", "-z", *args], cwd=root
+                [git, "ls-files", "-z", *args], cwd=root, timeout=30
             )
             return {p for p in os.fsdecode(data).split("\0") if p and regular_file(root / p)}
 

@@ -57,8 +57,11 @@ def checkpoint(name: str, start: float):
 def load_config(config_path: Path | None = None) -> dict:
     defaults = {"permission_mode": "default", "cwd": str(Path.cwd()), "model": "deepseek-chat"}
     path = Path(config_path) if config_path is not None else Path.home() / ".myagent" / "config.json"
+    def _reject_constant(token: str) -> None:
+        raise ValueError(f"不允许的 JSON 常量: {token}")
+
     try:
-        settings = json.loads(path.read_text(encoding="utf-8"))
+        settings = json.loads(path.read_text(encoding="utf-8"), parse_constant=_reject_constant)
         if not isinstance(settings, dict):
             raise ValueError("配置必须是 JSON 对象")
         for key in defaults:

@@ -97,8 +97,11 @@ def parse_command(function: dict) -> str:
     raw = function.get("arguments")
     if not isinstance(raw, str) or len(raw) > MAX_ARGUMENTS:
         raise ValueError("无效的工具参数")
+    def _reject_constant(token: str) -> None:
+        raise ValueError(f"不允许的 JSON 常量: {token}")
+
     try:
-        args = json.loads(raw)
+        args = json.loads(raw, parse_constant=_reject_constant)
     except (ValueError, RecursionError) as exc:
         raise ValueError("无效的 JSON") from exc
     if not isinstance(args, dict) or not isinstance(args.get("command"), str):
