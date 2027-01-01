@@ -72,7 +72,7 @@ _MOCK_SCRIPT = [
             "type": "function",
             "function": {
                 "name": "bash",
-                "arguments": json.dumps({"command": "echo hello from bash tool"})
+                "arguments": json.dumps({"command": "echo hello from bash tool"}, allow_nan=False)
             }
         }]
     },

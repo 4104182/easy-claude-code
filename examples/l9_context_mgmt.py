@@ -61,9 +61,9 @@ def estimate_tokens(messages: list) -> int:
     for msg in messages:
         content = msg.get("content") or ""
         if not isinstance(content, str):
-            content = json.dumps(content, ensure_ascii=False)
+            content = json.dumps(content, ensure_ascii=False, allow_nan=False)
         if msg.get("tool_calls"):
-            content += json.dumps(msg["tool_calls"], ensure_ascii=False)
+            content += json.dumps(msg["tool_calls"], ensure_ascii=False, allow_nan=False)
         units = sum(1 if c.isascii() else 6 for c in content)
         total += (units + 3) // 4
     return total

@@ -333,7 +333,7 @@ def demo():
     # 3. 展示模型看到的 schema（这是传给模型的 tools 参数）
     print("\n[Step 3] 模型看到的工具 schema（等同于内置工具）")
     for name, tool in tool_registry.items():
-        schema_json = json.dumps(tool.schema(), ensure_ascii=False, indent=4)
+        schema_json = json.dumps(tool.schema(), ensure_ascii=False, indent=4, allow_nan=False)
         print(f"\n  [{name}]")
         for line in schema_json.splitlines():
             print(f"    {line}")
